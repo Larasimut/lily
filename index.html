@@ -9,7 +9,7 @@
   html, body {
     margin: 0;
     height: 100%;
-    background: #020308;
+    background: #050817;
     overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     user-select: none;
@@ -87,11 +87,142 @@
     white-space: nowrap;
     z-index: 10;
   }
+
+  /* ✦ Dreamy electric pink & cobalt garden atmosphere */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 18% 22%, rgba(238, 42, 145, .13), transparent 38%),
+      radial-gradient(ellipse at 84% 24%, rgba(42, 105, 255, .16), transparent 40%),
+      radial-gradient(ellipse at 50% 92%, rgba(95, 42, 190, .12), transparent 42%);
+    mix-blend-mode: screen;
+  }
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .twinkle-star {
+    position: absolute;
+    width: var(--size, 2px);
+    height: var(--size, 2px);
+    left: var(--x);
+    top: var(--y);
+    border-radius: 50%;
+    background: var(--star-color, #d9e8ff);
+    opacity: .2;
+    box-shadow: 0 0 7px 2px var(--star-glow, rgba(110,160,255,.5));
+    animation: twinkle var(--duration, 3s) ease-in-out var(--delay, 0s) infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: .12; transform: scale(.65); }
+    100% { opacity: .95; transform: scale(1.65); }
+  }
+  #brand {
+    position: fixed;
+    z-index: 5;
+    top: clamp(20px, 4vh, 38px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 560px);
+    text-align: center;
+    pointer-events: none;
+    color: #eaf1ff;
+    text-shadow: 0 0 22px rgba(80, 130, 255, .32);
+  }
+  #brand .eyebrow {
+    margin: 0 0 8px;
+    color: rgba(255, 158, 218, .88);
+    font-size: 9px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+  }
+  #brand h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(23px, 4.2vw, 39px);
+    line-height: 1.05;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: .025em;
+    background: linear-gradient(100deg, #ffd4ec 5%, #f18acb 42%, #a9c9ff 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(115, 125, 255, .22));
+  }
+  #brand .tagline {
+    margin: 9px 0 0;
+    color: rgba(206, 220, 255, .66);
+    font-size: 10px;
+    letter-spacing: .17em;
+  }
+  #hint {
+    top: auto;
+    bottom: 82px;
+    color: rgba(218, 228, 255, .68);
+    background: rgba(8, 13, 31, .56);
+    border: 1px solid rgba(139, 166, 255, .2);
+    box-shadow: 0 0 24px rgba(65, 94, 210, .10);
+    font-size: 10px;
+    letter-spacing: .07em;
+  }
+  #hud {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 7px;
+    padding: 8px 10px;
+    background: linear-gradient(120deg, rgba(22, 13, 39, .82), rgba(9, 20, 48, .82));
+    border: 1px solid rgba(158, 157, 255, .28);
+    box-shadow:
+      0 12px 38px rgba(0, 0, 0, .48),
+      0 0 25px rgba(74, 102, 255, .12),
+      inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .pill {
+    border-color: rgba(205, 214, 255, .16);
+    background: rgba(255, 255, 255, .055);
+    color: rgba(237, 239, 255, .88);
+    font-size: 11px;
+    padding: 8px 13px;
+  }
+  .pill:hover {
+    background: linear-gradient(120deg, rgba(232, 56, 151, .24), rgba(54, 112, 255, .28));
+    border-color: rgba(182, 190, 255, .48);
+  }
+  .pill.active {
+    background: linear-gradient(115deg, rgba(232, 53, 145, .48), rgba(45, 105, 255, .56));
+    border-color: rgba(192, 198, 255, .68);
+    box-shadow: 0 0 18px rgba(92, 115, 255, .28);
+  }
+  @media (max-width: 520px) {
+    #brand { top: max(18px, env(safe-area-inset-top)); }
+    #brand .eyebrow { font-size: 8px; letter-spacing: .28em; }
+    #brand .tagline { font-size: 9px; letter-spacing: .1em; }
+    #hint {
+      bottom: 78px;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.5;
+    }
+    #hud { gap: 5px; padding: 7px; max-width: calc(100vw - 16px); }
+    .pill { font-size: 10px; padding: 8px 10px; }
+  }
+
 </style>
 </head>
 <body>
-<div id="hint">Drag to Orbit · Click Anywhere to Summon Butterflies · Scroll to Zoom</div>
 <canvas id="gl"></canvas>
+<div id="starfield" aria-hidden="true"></div>
+<header id="brand"><p class="eyebrow">✦ a little enchanted corner ✦</p><h1>A Little Garden of Dreams</h1><p class="tagline">electric petals · cobalt skies · tiny wings</p></header>
+<div id="hint">Drag to explore · Tap to call the butterflies · Scroll to zoom</div>
 <div id="hud">
   <button class="pill active" id="btnAuto">Auto Orbit</button>
   <button class="pill" id="btnLand">Land on Petals</button>
@@ -101,6 +232,29 @@
 
 <script>
 const TAU = Math.PI * 2;
+
+// Tiny twinkling stars layered above the WebGL garden.
+(function createStarfield() {
+  const field = document.getElementById('starfield');
+  let seed = 73129;
+  const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const colors = ['#d9e8ff', '#ffb9e5', '#9fc7ff', '#ffffff'];
+  for (let i = 0; i < 95; i++) {
+    const star = document.createElement('i');
+    star.className = 'twinkle-star';
+    const size = random() > 0.9 ? 3 : 1 + random() * 1.4;
+    const color = colors[Math.floor(random() * colors.length)];
+    star.style.setProperty('--x', (random() * 100) + '%');
+    star.style.setProperty('--y', (random() * 100) + '%');
+    star.style.setProperty('--size', size + 'px');
+    star.style.setProperty('--duration', (2.1 + random() * 4.2) + 's');
+    star.style.setProperty('--delay', (-random() * 5) + 's');
+    star.style.setProperty('--star-color', color);
+    star.style.setProperty('--star-glow', color + '88');
+    field.appendChild(star);
+  }
+})();
+
 const cv = document.getElementById('gl');
 const gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
 
@@ -290,7 +444,7 @@ function addPetal(fr, o, mode, nPts, nHair, isHero) {
 function petalOpts(L, az, inner, droop) {
   return {
     L: L * rnd(0.92, 1.07),
-    W: L * (inner ? rnd(0.22, 0.255) : rnd(0.17, 0.205)), // Wider, fuller petals
+    W: L * (inner ? rnd(0.22, 0.255) : rnd(0.17, 0.205)),
     az,
     phi0: droop ? rnd(0.08, 0.28) : rnd(0.72, 0.92),
     a1: droop ? rnd(0.32, 0.72) : rnd(0.92, 1.28),
@@ -390,7 +544,6 @@ function addStem(a, ctrl, b, rad) {
 
 function buildScene() {
   const root = [0.05, -2.75, -0.35];
-  // Much larger, closer, fuller hero lilies filling the frame dramatically
   const F = [
     { c: [-0.66, 0.86, 0.14],  a: [-0.64, 0.24, 0.73], L: 1.48 },
     { c: [0.60, 0.14, 0.42],   a: [0.24, 0.02, 0.97],  L: 1.56 },
@@ -404,6 +557,7 @@ function buildScene() {
     const back = [f.c[0] - ax[0] * 0.82, f.c[1] - ax[1] * 0.82 - 0.34, f.c[2] - ax[2] * 0.82];
     addStem(f.c, back, root, 0.036);
   }
+
   addLeaf([0.04, 0.82, -0.30], [0.22, 0.90, 0.30], 0.3, 1.12);
   addLeaf([0.10, -0.22, -0.30], [-0.14, 0.90, 0.30], 2.6, 1.08);
   addLeaf([0.22, -0.58, -0.35], [0.52, 0.70, 0.30], 0.0, 1.18);
@@ -451,25 +605,19 @@ buildScene();
 // ============================================================================
 function buildButterflyTemplate() {
   const forePts = [], hindPts = [], bodyPts = [];
-  // Forewing + Hindwing points in butterfly local coords:
-  // X > 0 = right wing, Y = forward/back along body, Z = up
   for (let i = 0; i < 1650; i++) {
-    const u = Math.pow(rand(), 0.75); // radial span 0 -> 1
-    const v = rnd(-1, 1);             // chordwise -1 (back) -> +1 (leading edge)
-    // Swallowtail upper forewing silhouette
+    const u = Math.pow(rand(), 0.75);
+    const v = rnd(-1, 1);
     const chord = (1.0 - 0.55 * Math.pow(u, 1.4)) * Math.sin(Math.PI * Math.pow(u, 0.55));
     const x = 0.03 + u * 0.34;
     const y = v * chord * 0.16 + Math.pow(u, 1.2) * 0.11;
     const z = Math.sin(u * Math.PI) * 0.015;
 
-    // Electric pink core -> violet mid-wing -> glowing cobalt blue border + white spots
     const dist = Math.hypot(u * 0.9, v * 0.65);
     let col = mix3([0.98, 0.14, 0.52], [0.76, 0.22, 0.92], smooth(0.25, 0.68, dist));
     col = mix3(col, [0.10, 0.48, 1.00], smooth(0.58, 0.92, dist));
-    // Dark velvet wing veins
     const vein = Math.abs(Math.sin(v * 14.0 + u * 4.0));
     if (vein > 0.94 && u > 0.2) col = mix3(col, [0.05, 0.06, 0.16], 0.75);
-    // Bioluminescent white/cyan marginal dots
     if (dist > 0.84 && Math.sin(v * 26.0) > 0.78) col = [0.85, 0.96, 1.0];
 
     forePts.push({ x, y, z, col, size: rnd(1.5, 2.7) });
@@ -481,7 +629,6 @@ function buildButterflyTemplate() {
     const chord = Math.sin(Math.PI * Math.pow(u, 0.62)) * 0.85;
     const x = 0.025 + u * 0.25;
     const y = -0.06 + v * chord * 0.14 - u * 0.08;
-    // Swallowtail tip extension
     const tail = (u > 0.65 && v < -0.55) ? (u - 0.65) * 0.32 : 0;
     const yFinal = y - tail;
     const z = -0.005;
@@ -494,7 +641,6 @@ function buildButterflyTemplate() {
     hindPts.push({ x, y: yFinal, z, col, size: rnd(1.4, 2.5) });
   }
 
-  // Thorax, abdomen & glowing antennae
   for (let i = 0; i < 260; i++) {
     const t = rnd(-1, 1);
     const rad = 0.022 * Math.sqrt(Math.max(0, 1 - t * t * 0.85));
@@ -538,7 +684,7 @@ for (let i = 0; i < N_BFLIES; i++) {
     target: [rnd(-1.4, 1.4), rnd(-1.0, 1.4), rnd(0.4, 1.3)],
     yaw: rnd(0, TAU),
     pitch: 0.35,
-    state: startSpot ? 'perched' : 'flying', // 'flying' | 'approaching' | 'perched'
+    state: startSpot ? 'perched' : 'flying',
     spot: startSpot,
     stateTimer: rnd(2.5, 6.5),
     flapPhase: rnd(0, TAU),
@@ -556,7 +702,6 @@ function updateButterflies(dt, elapsed) {
     b.stateTimer -= dt;
 
     if (b.state === 'perched') {
-      // Gently breathe / slowly open & close wings while resting on a lily petal
       b.flapPhase += dt * 2.1;
       if (b.spot) {
         b.pos[0] = b.spot.pos[0] + b.spot.normal[0] * 0.03;
@@ -570,11 +715,9 @@ function updateButterflies(dt, elapsed) {
         b.target = [rnd(-1.7, 1.7), rnd(-1.2, 1.6), rnd(0.45, 1.55)];
       }
     } else {
-      // Rapid graceful flutter while airborne
       b.flapPhase += dt * (b.state === 'approaching' ? 16.5 : 13.5);
 
       if (b.state === 'flying' && b.stateTimer <= 0) {
-        // Pick an unoccupied petal perch to land on
         const freeSpots = landingSpots.filter(s => !s.occupied);
         if (freeSpots.length > 0 && rand() < 0.72) {
           const chosen = freeSpots[rand() * freeSpots.length | 0];
@@ -626,7 +769,6 @@ function updateButterflies(dt, elapsed) {
       b.yaw += diffYaw * Math.min(1, dt * 5.0);
     }
 
-    // Wing flap angle: wide strokes in flight, slow gentle fanning when perched
     const flapAngle = b.state === 'perched'
       ? 0.28 + 0.58 * Math.pow(0.5 + 0.5 * Math.sin(b.flapPhase), 1.6)
       : Math.sin(b.flapPhase) * 0.92;
@@ -637,7 +779,6 @@ function updateButterflies(dt, elapsed) {
     const sc = b.scale;
 
     const writePt = (lx, ly, lz, col, sz) => {
-      // Scale -> Pitch around X -> Yaw around Z -> Translate to world
       const sx = lx * sc, sy0 = ly * sc, sz0 = lz * sc;
       const py = sy0 * cp - sz0 * sp;
       const pz = sy0 * sp + sz0 * cp;
@@ -706,7 +847,6 @@ void main(){
   vec3 p = aPos;
 
   if (uMode < 0.5) {
-    // Botanical flowers, cilia & lines
     p += 0.042 * flow(p, uT);
     p += 0.011 * flow(p*3.7 + 4.0, uT*1.9);
     p += 0.0032 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0));
@@ -714,11 +854,9 @@ void main(){
     hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
     p += tip * hv;
   } else if (uMode < 1.5) {
-    // Floating bioluminescent pollen & stardust
     p += 0.18 * flow(p * 1.1, uT * 0.85);
     p.y += sin(uT * 0.9 + s * 25.0) * 0.14;
   }
-  // uMode == 2.0 -> Butterflies (already animated in world space on CPU)
 
   vec3 q = uR * p;
   float w = 6.2 - q.z;
@@ -796,7 +934,7 @@ addEventListener('resize', resize);
 resize();
 
 const cam = { yaw: 0, pitch: 0.04, tYaw: 0, tPitch: 0.04, dragging: false, lx: 0, ly: 0, moved: false };
-const zoom = { cur: 1.08, target: 1.08 }; // Closer default framing so flowers fill the screen
+const zoom = { cur: 1.08, target: 1.08 };
 let autoOrbit = true;
 let nectarPulse = 0.25;
 
@@ -820,7 +958,6 @@ addEventListener('pointermove', e => {
 
 addEventListener('pointerup', e => {
   if (cam.dragging && !cam.moved) {
-    // Click anywhere on canvas to summon the butterflies toward that 3D spot!
     const nx = (e.clientX / W) * 2 - 1;
     const ny = -(e.clientY / H) * 2 + 1;
     const worldX = nx * 1.75;
@@ -845,7 +982,6 @@ addEventListener('wheel', e => {
   zoom.target = clamp(zoom.target * Math.exp(-e.deltaY * 0.0012), 0.70, 2.20);
 }, { passive: false });
 
-// HUD Buttons
 const btnAuto = document.getElementById('btnAuto');
 btnAuto.addEventListener('click', () => {
   autoOrbit = !autoOrbit;
@@ -899,7 +1035,6 @@ function frameLoop(now) {
   cam.pitch += (cam.tPitch - cam.pitch) * 0.06;
   zoom.cur += (zoom.target - zoom.cur) * 0.08;
 
-  // Update 3D butterflies & upload dynamic vertex buffer
   updateButterflies(dt, t);
   gl.bindBuffer(gl.ARRAY_BUFFER, B.bfly.b);
   gl.bufferSubData(gl.ARRAY_BUFFER, 0, BFLY_ARR);
@@ -925,7 +1060,6 @@ function frameLoop(now) {
   gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
   gl.uniform1f(U.uPulse, nectarPulse);
 
-  // 1. Lily Flowers, Stems, Leaves & Anthers
   gl.disable(gl.BLEND);
   gl.depthMask(true);
   gl.uniform1f(U.uMode, 0.0);
@@ -934,28 +1068,24 @@ function frameLoop(now) {
   bind(B.pts);
   gl.drawArrays(gl.POINTS, 0, B.pts.n);
 
-  // 2. Gossamer Cobalt-Blue Connecting Threads
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-  gl.depthMask(false); 
+  gl.depthMask(false);
   gl.uniform1f(U.uAlpha, 0.22);
   bind(B.conn);
   gl.drawArrays(gl.LINES, 0, B.conn.n);
 
-  // 3. Electric Blue Rim Cilia
   gl.uniform1f(U.uAlpha, 0.74);
   gl.uniform1f(U.uBias, 0.004);
   bind(B.hair);
   gl.drawArrays(gl.LINES, 0, B.hair.n);
 
-  // 4. Floating Nectar & Stardust Motes
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
   gl.uniform1f(U.uMode, 1.0);
   gl.uniform1f(U.uAlpha, 0.78);
   bind(B.pollen);
   gl.drawArrays(gl.POINTS, 0, B.pollen.n);
 
-  // 5. 3D Particle-Crafted Electric Pink & Cobalt Swallowtail Butterflies
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   gl.depthMask(true);
   gl.uniform1f(U.uMode, 2.0);
